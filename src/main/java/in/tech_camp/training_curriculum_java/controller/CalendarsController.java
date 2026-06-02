@@ -44,7 +44,7 @@ public class CalendarsController {
       newPlan.setPlan(planForm.getPlan());
       planRepository.insert(newPlan);
     }
-    return "redirect:/calendars";
+    return "redirect:/";
   }
 
   private List<Map<String, Object>> getWeek() {
@@ -56,7 +56,11 @@ public class CalendarsController {
     String[] wdays = {"(日)", "(月)", "(火)", "(水)", "(木)", "(金)", "(土)"};
 
     for (int x = 0; x < 7; x++) {
+<<<<<<< second_training
+      Map<String, Object> dayMap = new HashMap<String, Object>();
+=======
       Map<String, Object> dayMap = new HashMap<>();
+>>>>>>> main
       LocalDate currentDate = todaysDate.plusDays(x);
 
       List<String> todayPlans = new ArrayList<>();
@@ -66,10 +70,20 @@ public class CalendarsController {
           }
       }
 
+<<<<<<< second_training
+      int wdayNum = (todaysDate.getDayOfWeek().getValue()) % 7;
+
+      dayMap.put("month", currentDate.getMonthValue());
+      dayMap.put("date", currentDate.getDayOfMonth());
+      dayMap.put("plans", todayPlans);
+      dayMap.put("wday", wdays[wdayNum]);
+
+=======
       dayMap.put("month", currentDate.getMonthValue());
       dayMap.put("date", currentDate.getDayOfMonth());
       dayMap.put("plans", todayPlans);
 
+>>>>>>> main
       weekDays.add(dayMap);
     }
 
